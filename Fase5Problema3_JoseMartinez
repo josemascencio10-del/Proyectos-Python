@@ -1,0 +1,43 @@
+# ==============================================================================
+# Nombre del estudiante: José Luis Martínez Ascencio
+# Grupo: 213022A_2204
+# Programa: Ingeniería Industrial
+# Fase 5 - Evaluación Final POA: Problema 3 (Reabastecimiento de inventario)
+# Código Fuente: Autoría Propia
+# ==============================================================================
+
+# Matriz de inventario: [Código, Nombre del artículo, Stock actual, Stock mínimo]
+INVENTARIO = [
+    ["ART-01", "Caja de guantes", 15, 25],
+    ["ART-02", "Resma papel carta", 40, 30],
+    ["ART-03", "Cinta de empaque", 8, 20],
+    ["ART-04", "Marcadores permanentes", 12, 12],
+    ["ART-05", "Etiquetas térmicas", 5, 18],
+]
+
+
+def calcular_cantidad_a_pedir(stock_actual, stock_minimo):
+    """Calcula la cantidad exacta a pedir según el stock actual y el mínimo requerido."""
+    if stock_actual < 0 or stock_minimo < 0:
+        raise ValueError("Los valores de stock no pueden ser negativos.")
+    if stock_actual < stock_minimo:
+        return stock_minimo - stock_actual
+    return 0
+
+
+def generar_lista_reabastecimiento(matriz_inventario):
+    """Recorre la matriz de inventario e imprime el pedido requerido por artículo."""
+    print("\n=== REPORTE DE REABASTECIMIENTO DE INVENTARIO ===")
+    for item in matriz_inventario:
+        codigo, nombre, stock_actual, stock_minimo = item
+        try:
+            cantidad = calcular_cantidad_a_pedir(
+                float(stock_actual), float(stock_minimo)
+            )
+            print(f"Artículo: {nombre} ({codigo}) | Cantidad a pedir: {int(cantidad)}")
+        except (ValueError, TypeError) as error:
+            print(f"Error en el artículo {nombre} ({codigo}): {error}")
+
+
+if __name__ == "__main__":
+    generar_lista_reabastecimiento(INVENTARIO)
